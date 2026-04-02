@@ -66,7 +66,9 @@ export function FacultyPage() {
         requirements={store.requirements}
         slotCounts={store.slotCounts}
         intake={store.intake}
-        onAddClick={() => {}}
+        faculty={store.filteredFaculty}
+        onAddClick={openDrawer}
+        onEdit={store.updateFaculty}
       />
 
       <FacultyRoster
