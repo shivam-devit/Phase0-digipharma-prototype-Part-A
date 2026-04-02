@@ -5,7 +5,6 @@ import { InfraComplianceSummary } from './InfraComplianceSummary';
 import { RoomsSection }           from './RoomsSection';
 import { LabsSection }            from './LabsSection';
 import { EquipmentSection }       from './EquipmentSection';
-import { ScrutinyPanel }          from './ScrutinyPanel';
 import { RegStrip, Toast }        from '../shared/Shared';
 import './InfrastructurePage.css';
 
@@ -14,7 +13,6 @@ export function InfrastructurePage() {
 
   const [intake, setIntake] = useState(60);
   const [toast,  setToast]  = useState({ visible: false, message: '', type: 'default' });
-  const [scrutinyOpen, setScrutinyOpen] = useState(false);
 
   const showToast = useCallback((message, type = 'default') => {
     setToast({ visible: true, message, type });
@@ -54,7 +52,6 @@ export function InfrastructurePage() {
       {/* Compliance summary */}
       <InfraComplianceSummary
         compliance={store.compliance}
-        onViewScrutiny={() => setScrutinyOpen(true)}
       />
 
       {/* Rooms section — B.Pharm only */}
@@ -82,17 +79,6 @@ export function InfrastructurePage() {
           onUpdateEquipment={store.updateEquipment}
         />
       )}
-
-      {/* Scrutiny panel overlay */}
-      <ScrutinyPanel
-        open={scrutinyOpen}
-        onClose={() => setScrutinyOpen(false)}
-        compliance={store.compliance}
-        form={store.form}
-        course={store.activeCourse}
-        checklist={store.form.checklist}
-        onUpdateChecklist={store.updateChecklist}
-      />
 
       <Toast message={toast.message} type={toast.type} visible={toast.visible} />
 

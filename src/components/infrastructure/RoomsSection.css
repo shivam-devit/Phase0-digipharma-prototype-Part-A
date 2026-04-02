@@ -1,7 +1,7 @@
 /* ─── Rooms table ─────────────────────────────────────────────────────────── */
 .rooms-header {
   display: grid;
-  grid-template-columns: 2fr 120px 110px 80px 140px 1fr;
+  grid-template-columns: 2fr 120px 110px 60px 130px 110px 110px 1fr;
   padding: 8px 20px;
   background: var(--surface2);
   border-bottom: 1px solid var(--border);
@@ -14,7 +14,7 @@
 
 .rooms-row {
   display: grid;
-  grid-template-columns: 2fr 120px 110px 80px 140px 1fr;
+  grid-template-columns: 2fr 120px 110px 60px 130px 110px 110px 1fr;
   border-bottom: 1px solid var(--border);
   gap: 0;
   transition: background .1s;
@@ -90,3 +90,52 @@
 
 .fitting-name { font-size: 12.5px; font-weight: 600; color: var(--text); }
 .fitting-ref  { font-size: 10px; color: var(--text3); font-family: var(--mono); }
+
+/* ─── Photo columns ────────────────────────────────────────────────────────── */
+.room-cell-photo {
+  padding: 8px 10px;
+  align-items: center;
+  justify-content: center;
+}
+
+.photo-cell {
+  width: 88px; height: 70px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.photo-upload-trigger {
+  width: 88px; height: 70px;
+  border: 1.5px dashed var(--border2);
+  border-radius: var(--radius-sm);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 4px; cursor: pointer;
+  background: var(--surface2);
+  transition: all .15s;
+}
+.photo-upload-trigger:hover {
+  border-color: var(--accent);
+  background: var(--accent-lt);
+}
+.photo-upload-icon { font-size: 18px; }
+.photo-upload-hint { font-size: 10px; color: var(--text3); font-weight: 500; }
+
+.photo-preview-wrap {
+  position: relative; width: 88px; height: 70px;
+}
+.photo-preview-img {
+  width: 100%; height: 100%;
+  object-fit: cover; border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+.photo-remove-btn {
+  position: absolute; top: 3px; right: 3px;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--red); color: white;
+  border: none; cursor: pointer; font-size: 10px;
+  display: flex; align-items: center; justify-content: center;
+  line-height: 1; opacity: 0; transition: opacity .15s;
+}
+.photo-preview-wrap:hover .photo-remove-btn { opacity: 1; }

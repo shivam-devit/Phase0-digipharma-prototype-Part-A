@@ -3,6 +3,7 @@ import { Sidebar }            from './components/layout/Sidebar';
 import { TopBar }             from './components/layout/TopBar';
 import { FacultyPage }        from './components/faculty/FacultyPage';
 import { InfrastructurePage } from './components/infrastructure/InfrastructurePage';
+import { ScrutinyPage }       from './components/scrutiny/ScrutinyPage';
 import './styles/tokens.css';
 import './App.css';
 
@@ -34,14 +35,6 @@ export default function App() {
     setLastSaved('just now');
   }
 
-  // TopBar primary action dispatches to the active page
-  function handlePrimaryAction() {
-    // Faculty page: open add-faculty drawer via custom event
-    if (activePage === 'faculty') {
-      document.dispatchEvent(new CustomEvent('open-add-faculty'));
-    }
-  }
-
   return (
     <div className="app-shell">
       <Sidebar
@@ -54,12 +47,12 @@ export default function App() {
           activePage={activePage}
           lastSaved={lastSaved}
           onSaveDraft={handleSaveDraft}
-          onPrimaryAction={handlePrimaryAction}
         />
 
         <div className="page-container">
           {activePage === 'faculty'         && <FacultyPage />}
           {activePage === 'infrastructure'  && <InfrastructurePage />}
+          {activePage === 'scrutiny'        && <ScrutinyPage />}
           {activePage === 'institution'     && <ComingSoon title="Institution Information" />}
           {activePage === 'curriculum'      && <ComingSoon title="Curriculum" />}
           {activePage === 'library'         && <ComingSoon title="Library" />}

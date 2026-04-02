@@ -19,9 +19,9 @@
 .infra-comp-amber { color: var(--amber); }
 .infra-comp-red   { color: var(--red); }
 
-.infra-comp-action {
+.infra-comp-hint-col {
   flex: 1;
-  display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
+  display: flex; align-items: center;
   padding-left: 20px;
 }
-.infra-comp-hint { font-size: 11.5px; color: var(--text3); text-align: right; }
+.infra-comp-hint { font-size: 11.5px; color: var(--text3); }

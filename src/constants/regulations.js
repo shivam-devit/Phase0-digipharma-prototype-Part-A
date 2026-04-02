@@ -231,6 +231,7 @@ export const SIF_MODULES = [
   { id: 'non-teaching',     label: 'Non-Teaching Staff',  icon: '🧑‍💼', status: 'pending' },
   { id: 'laboratory',       label: 'Laboratory',          icon: '🔬', status: 'pending' },
   { id: 'equipment',        label: 'Equipment',           icon: '⚗️', status: 'pending' },
+  { id: 'scrutiny',         label: 'Scrutiny',            icon: '🔎', status: 'pending' },
   { id: 'curriculum',       label: 'Curriculum',          icon: '📚', status: 'pending' },
   { id: 'library',          label: 'Library',             icon: '📖', status: 'pending' },
   { id: 'finance',          label: 'Finance',             icon: '💰', status: 'pending' },

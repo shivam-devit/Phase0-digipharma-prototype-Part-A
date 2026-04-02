@@ -27,7 +27,7 @@ export function HOISection({ faculty, onEdit, onAddClick }) {
                 <th>Experience</th>
                 <th>Employment</th>
                 <th>SPC reg.</th>
-                <th>Status</th>
+                <th>Aebas Status</th>
                 <th></th>
               </tr>
             </thead>

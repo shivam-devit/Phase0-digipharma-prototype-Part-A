@@ -1,15 +1,76 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { BPHARM_ROOMS, BPHARM_LAB_FITTINGS } from '../../constants/infrastructure';
 import { SectionCard } from '../shared/Shared';
 import './RoomsSection.css';
 
-export function RoomsSection({ form, onUpdateRoom, onUpdateFitting }) {
-  const rooms   = form.rooms   || {};
-  const fittings = form.fittings || {};
+function PhotoUploadCell({ id, field, photos, onPhotoUpload, label }) {
+  const inputRef = useRef(null);
+  const photoKey = `${id}_${field}`;
+  const photo    = photos[photoKey];
 
-  const filledCount  = BPHARM_ROOMS.filter(r => rooms[r.id]?.available === true).length;
+  function handleChange(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => onPhotoUpload(photoKey, ev.target.result);
+    reader.readAsDataURL(file);
+  }
+
+  return (
+    <div className="photo-cell">
+      {photo ? (
+        <div className="photo-preview-wrap">
+          <img src={photo} alt={label} className="photo-preview-img" />
+          <button
+            className="photo-remove-btn"
+            onClick={() => onPhotoUpload(photoKey, null)}
+            title="Remove photo"
+          >✕</button>
+        </div>
+      ) : (
+        <label className="photo-upload-trigger">
+          <input
+            ref={inputRef}
+            type="file"
+            accept="image/*"
+            style={{ display: 'none' }}
+            onChange={handleChange}
+          />
+          <span className="photo-upload-icon">📷</span>
+          <span className="photo-upload-hint">{label}</span>
+        </label>
+      )}
+    </div>
+  );
+}
+
+function AvailabilityToggle({ value, onChange, compact }) {
+  return (
+    <div className={`avail-toggle ${compact ? 'avail-compact' : ''}`}>
+      <button
+        className={`avail-btn ${value === true ? 'avail-yes' : ''}`}
+        onClick={() => onChange(value === true ? null : true)}
+      >✓ Yes</button>
+      <button
+        className={`avail-btn ${value === false ? 'avail-no' : ''}`}
+        onClick={() => onChange(value === false ? null : false)}
+      >✗ No</button>
+    </div>
+  );
+}
+
+export function RoomsSection({ form, onUpdateRoom, onUpdateFitting }) {
+  const rooms    = form.rooms    || {};
+  const fittings = form.fittings || {};
+  const [photos, setPhotos] = React.useState({});
+
+  function handlePhotoUpload(key, dataUrl) {
+    setPhotos(prev => ({ ...prev, [key]: dataUrl }));
+  }
+
+  const filledCount    = BPHARM_ROOMS.filter(r => rooms[r.id]?.available === true).length;
   const mandatoryCount = BPHARM_ROOMS.filter(r => r.mandatory).length;
-  const countVariant = filledCount >= mandatoryCount ? 'ok' : 'warn';
+  const countVariant   = filledCount >= mandatoryCount ? 'ok' : 'warn';
 
   return (
     <>
@@ -28,16 +89,18 @@ export function RoomsSection({ form, onUpdateRoom, onUpdateFitting }) {
           <span>Available?</span>
           <span>Count</span>
           <span>Area (sq. ft.)</span>
+          <span>Indoor photo</span>
+          <span>Outdoor photo</span>
           <span>Remarks</span>
         </div>
 
         {BPHARM_ROOMS.map(room => {
-          const val = rooms[room.id] || {};
-          const isOk = val.available === true;
+          const val       = rooms[room.id] || {};
           const isMissing = val.available === false;
 
           return (
             <div key={room.id} className={`rooms-row ${isMissing ? 'row-missing' : ''}`}>
+
               <div className="room-cell cell-label">
                 <span className="room-name">{room.label}</span>
                 {room.note && <span className="room-note">{room.note}</span>}
@@ -83,6 +146,28 @@ export function RoomsSection({ form, onUpdateRoom, onUpdateFitting }) {
                 )}
               </div>
 
+              {/* Indoor photo */}
+              <div className="room-cell room-cell-photo">
+                <PhotoUploadCell
+                  id={room.id}
+                  field="indoor"
+                  photos={photos}
+                  onPhotoUpload={handlePhotoUpload}
+                  label="Indoor"
+                />
+              </div>
+
+              {/* Outdoor photo */}
+              <div className="room-cell room-cell-photo">
+                <PhotoUploadCell
+                  id={room.id}
+                  field="outdoor"
+                  photos={photos}
+                  onPhotoUpload={handlePhotoUpload}
+                  label="Outdoor"
+                />
+              </div>
+
               <div className="room-cell">
                 <input
                   type="text"
@@ -124,20 +209,5 @@ export function RoomsSection({ form, onUpdateRoom, onUpdateFitting }) {
         </div>
       </SectionCard>
     </>
-  );
-}
-
-function AvailabilityToggle({ value, onChange, compact }) {
-  return (
-    <div className={`avail-toggle ${compact ? 'avail-compact' : ''}`}>
-      <button
-        className={`avail-btn ${value === true ? 'avail-yes' : ''}`}
-        onClick={() => onChange(value === true ? null : true)}
-      >✓ Yes</button>
-      <button
-        className={`avail-btn ${value === false ? 'avail-no' : ''}`}
-        onClick={() => onChange(value === false ? null : false)}
-      >✗ No</button>
-    </div>
   );
 }

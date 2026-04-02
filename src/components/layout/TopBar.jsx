@@ -6,14 +6,17 @@ const PAGE_META = {
   faculty: {
     title:    'Faculty Module',
     crumb:    'Faculty',
-    primaryLabel: '+ Add Faculty',
-    hasPrimary: true,
+    hasPrimary: false,
   },
   infrastructure: {
     title:    'Infrastructure Module',
     crumb:    'Infrastructure',
-    primaryLabel: 'View Scrutiny Report',
-    hasPrimary: false,   // scrutiny lives inside the page itself
+    hasPrimary: false,
+  },
+  scrutiny: {
+    title:    'Scrutiny Module',
+    crumb:    'Scrutiny',
+    hasPrimary: false,
   },
   institution: {
     title:    'Institution Information',

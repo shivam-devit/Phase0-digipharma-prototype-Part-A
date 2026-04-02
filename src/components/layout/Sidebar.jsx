@@ -7,9 +7,10 @@ const MODULE_TO_PAGE = {
   'institution-info': 'institution',
   'infrastructure':   'infrastructure',
   'faculty':          'faculty',
-  'non-teaching':     'faculty',      // handled inside faculty page for now
+  'non-teaching':     'faculty',
   'laboratory':       'infrastructure',
   'equipment':        'infrastructure',
+  'scrutiny':         'scrutiny',
   'curriculum':       'curriculum',
   'library':          'library',
   'finance':          'finance',

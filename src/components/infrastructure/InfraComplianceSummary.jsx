@@ -1,8 +1,7 @@
 import React from 'react';
-import { Button } from '../shared/Shared';
 import './InfraComplianceSummary.css';
 
-export function InfraComplianceSummary({ compliance, onViewScrutiny }) {
+export function InfraComplianceSummary({ compliance }) {
   const { total, passed, failed, pct } = compliance;
   const pctColor = pct >= 90 ? 'green' : pct >= 70 ? 'amber' : 'red';
 
@@ -12,17 +11,13 @@ export function InfraComplianceSummary({ compliance, onViewScrutiny }) {
       <CompStat label="Passed"        value={passed} color="green"    />
       <CompStat label="Deficiencies"  value={failed} color={failed > 0 ? 'red' : 'green'} />
       <CompStat label="Compliance"    value={`${pct}%`} color={pctColor} />
-
-      <div className="infra-comp-action">
-        <Button variant="primary" size="sm" onClick={onViewScrutiny}>
-          View Scrutiny Report →
-        </Button>
+      <div className="infra-comp-hint-col">
         <div className="infra-comp-hint">
           {failed > 0
             ? `${failed} deficiencie${failed !== 1 ? 's' : ''} detected — resolve before submission`
             : total === 0
             ? 'Fill in infrastructure details to compute compliance'
-            : 'All checks passed — ready for scrutiny'}
+            : 'All checks passed — ready for submission'}
         </div>
       </div>
     </div>

@@ -102,7 +102,7 @@ export function FacultyRoster({ faculty, onEdit, onRemove }) {
                 <SortTh label="Experience"    col="experienceYears" />
                 <th>Employment</th>
                 <th>SPC Reg.</th>
-                <th>Status</th>
+                <th>Aebas Status</th>
                 <th></th>
               </tr>
             </thead>

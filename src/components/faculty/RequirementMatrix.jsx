@@ -148,14 +148,14 @@ export function RequirementMatrix({ requirements, slotCounts, intake, onAddClick
             </div>
 
             {/* Add button */}
-            <div className="mat-cell">
-              <button
+            {/* <div className="mat-cell"> */}
+              {/* <button
                 className={`btn-add ${isShort ? 'btn-add-urgent' : ''}`}
                 onClick={() => onAddClick(dept, desig)}
               >
                 + Add
-              </button>
-            </div>
+              </button> */}
+            {/* </div> */}
           </div>
         );
       })}
